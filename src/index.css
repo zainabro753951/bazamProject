@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Jameel';
+  src: url('/fonts/JameelNoori.ttf') format('truetype');
+}
+
+@theme {
+  --font-jameel: 'Jameel', serif;
+  --breakpoint-xs: 300px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #150800;
+}
+::-webkit-scrollbar-thumb {
+  background: #3f200e;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #764f37;
+}
+html {
+  scroll-behavior: smooth;
+}
