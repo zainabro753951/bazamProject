@@ -1,28 +1,213 @@
 @import 'tailwindcss';
 
-@font-face {
-  font-family: 'Jameel';
-  src: url('/fonts/JameelNoori.ttf') format('truetype');
-}
-
 @theme {
-  --font-jameel: 'Jameel', serif;
-  --breakpoint-xs: 300px;
+  /* Colors */
+  --color-brown-50: #fdf8f3;
+  --color-brown-100: #f5e6d3;
+  --color-brown-200: #e8c9a6;
+  --color-brown-300: #d4a574;
+  --color-brown-400: #c4a882;
+  --color-brown-500: #8b5e3c;
+  --color-brown-600: #6b4226;
+  --color-brown-700: #4a2e1a;
+  --color-brown-800: #1a0e05;
+  --color-brown-900: #0a0503;
+
+  /* Font */
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  /* Animations */
+  --animate-fade-in: fadeIn 0.3s ease-out;
+  --animate-slide-up: slideUp 0.4s ease-out;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-::-webkit-scrollbar {
-  width: 8px;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
-::-webkit-scrollbar-track {
-  background: #150800;
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-::-webkit-scrollbar-thumb {
-  background: #3f200e;
-  border-radius: 4px;
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-brown-900);
+    color: #f1f5f9;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-brown-900);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-brown-500);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-brown-600);
+  }
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #764f37;
+
+@layer components {
+  .glass-card {
+    @apply bg-brown-800/60 backdrop-blur-xl border border-brown-500/20 rounded-xl;
+  }
+
+  .input-brown {
+    @apply bg-brown-900/60
+           border border-brown-500/20
+           rounded-lg
+           px-4 py-2.5
+           text-white
+           placeholder:text-brown-500/50
+           focus:border-brown-500
+           focus:ring-1
+           focus:ring-brown-500/30
+           outline-none
+           transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r
+           from-brown-500
+           to-brown-600
+           px-5 py-2.5
+           rounded-lg
+           font-semibold
+           text-white
+           hover:brightness-110
+           transition-all duration-200
+           shadow-lg
+           shadow-brown-500/20
+           disabled:opacity-50
+           disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-brown-800/60
+           border border-brown-500/20
+           px-5 py-2.5
+           rounded-lg
+           font-medium
+           text-brown-400
+           hover:bg-brown-500/10
+           transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply bg-red-500/20
+           border border-red-500/40
+           px-5 py-2.5
+           rounded-lg
+           font-medium
+           text-red-400
+           hover:bg-red-500/30
+           transition-all duration-200;
+  }
 }
-html {
-  scroll-behavior: smooth;
+
+@layer components {
+  .table-brown {
+    @apply w-full border-collapse;
+  }
+
+  .table-brown thead {
+    @apply bg-brown-500/10;
+  }
+
+  .table-brown th {
+    @apply px-4 py-3
+           text-left
+           text-xs
+           font-semibold
+           text-brown-400
+           uppercase
+           tracking-wider;
+  }
+
+  .table-brown td {
+    @apply px-4 py-3
+           text-sm
+           text-brown-300
+           border-b
+           border-brown-500/10;
+  }
+
+  .table-brown tbody tr:hover {
+    @apply bg-brown-500/5;
+  }
+}
+
+@layer components {
+  .badge-green {
+    @apply inline-flex items-center
+           px-2.5 py-0.5
+           rounded-full
+           text-xs font-medium
+           bg-green-500/20
+           text-green-400
+           border border-green-500/30;
+  }
+
+  .badge-yellow {
+    @apply inline-flex items-center
+           px-2.5 py-0.5
+           rounded-full
+           text-xs font-medium
+           bg-yellow-500/20
+           text-yellow-400
+           border border-yellow-500/30;
+  }
+
+  .badge-red {
+    @apply inline-flex items-center
+           px-2.5 py-0.5
+           rounded-full
+           text-xs font-medium
+           bg-red-500/20
+           text-red-400
+           border border-red-500/30;
+  }
+
+  .badge-gray {
+    @apply inline-flex items-center
+           px-2.5 py-0.5
+           rounded-full
+           text-xs font-medium
+           bg-gray-500/20
+           text-gray-400
+           border border-gray-500/30;
+  }
+
+  .badge-blue {
+    @apply inline-flex items-center
+           px-2.5 py-0.5
+           rounded-full
+           text-xs font-medium
+           bg-blue-500/20
+           text-blue-400
+           border border-blue-500/30;
+  }
 }

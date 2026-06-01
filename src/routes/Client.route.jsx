@@ -1,11 +1,12 @@
+import CartPage from '@/pages/cart/CartPage';
+import CheckoutPage from '@/pages/CheckOut/CheckoutPage';
+import EventDetailPage from '@/pages/Events/EventsDetailPage';
+import EventsPage from '@/pages/Events/EventsPage';
 import HomePage from '@/pages/home/HomePage';
-import CartPage from '../pages/cart/CartPage';
-import CheckoutPage from '../pages/CheckOut/CheckoutPage';
-import EventDetailPage from '../pages/Events/EventsDetailPage';
-import EventsPage from '../pages/Events/EventsPage';
-import ListEventPage from '../pages/listEvent/ListEventPage';
-import OrderSuccessPage from '../pages/orderSuccess/OrderSuccessPage';
-import VenuesPage from '../pages/veneus/VenuesPage';
+import ListEventPage from '@/pages/listEvent/ListEventPage';
+import OrderSuccessPage from '@/pages/orderSuccess/OrderSuccessPage';
+import VenuesPage from '@/pages/veneus/VenuesPage';
+import ProfilePage from '../pages/profile/ProfilePage';
 
 const ClientRoutes = [
   {
@@ -41,6 +42,10 @@ const ClientRoutes = [
   {
     element: <OrderSuccessPage />,
     path: '/order-success',
+  },
+  {
+    element: <ProfilePage />,
+    path: '/profile',
   },
 ];
 

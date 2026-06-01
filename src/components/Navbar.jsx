@@ -58,12 +58,7 @@ const Navbar = () => {
           <div className="flex items-center justify-between h-16 sm:h-20">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2 shrink-0">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-linear-to-r from-[#8B5E3C] to-[#6B4226] flex items-center justify-center shadow-[0_4px_20px_rgba(139,94,60,0.4)]">
-                <span className="text-white font-black text-sm sm:text-base">B</span>
-              </div>
-              <span className="text-white font-black text-lg sm:text-xl tracking-tight">
-                Bazm<span className="text-[#C4A882]">.inn</span>
-              </span>
+              <img src="/logo.png" className="w-20 h-20" alt="" />
             </Link>
 
             {/* Desktop: City + Category Dropdowns */}
